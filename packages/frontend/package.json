@@ -1,0 +1,11 @@
+{
+  "name": "@sheepshead/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node ./scripts/build-stub.mjs",
+    "typecheck": "echo \"frontend typecheck stub\"",
+    "lint": "echo \"frontend lint stub\"",
+    "test": "echo \"frontend test stub\""
+  }
+}
