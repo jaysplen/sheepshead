@@ -1,0 +1,168 @@
+:root {
+  --ink: #0d0c0b;
+  --ash: #3a3634;
+  --blood: #7a1e1e;
+  --brass: #b08d57;
+  --bone: #d8cfc4;
+  --gaslamp: #e8c547;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.scale-1x {
+  transform: scale(1);
+  transform-origin: top left;
+}
+
+.scale-2x {
+  transform: scale(2);
+  transform-origin: top left;
+}
+
+.scale-3x {
+  transform: scale(3);
+  transform-origin: top left;
+}
+
+.scale-4x {
+  transform: scale(4);
+  transform-origin: top left;
+}
+
+.screen-shell {
+  min-height: 100%;
+  padding: 1.5rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.panel {
+  background: color-mix(in srgb, var(--ash) 55%, var(--ink));
+  border: 2px solid var(--brass);
+  padding: 1rem;
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--brass);
+  background: var(--ash);
+  color: var(--bone);
+  padding: 0.35rem 0.75rem;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gaslamp);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--blood);
+  color: var(--bone);
+}
+
+.input {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 2px solid var(--brass);
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--gaslamp);
+  outline-offset: 2px;
+}
+
+.error-text {
+  color: var(--gaslamp);
+  font-size: 0.9rem;
+}
+
+.card-btn--selected {
+  outline: 3px solid var(--gaslamp);
+  outline-offset: 2px;
+}
+
+.card-btn--illegal {
+  filter: grayscale(0.35);
+  opacity: 0.55;
+}
+
+.card-fallback {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--brass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--bone);
+  background: color-mix(in srgb, var(--ash) 70%, var(--ink));
+}
+
+.card-fallback--eichel {
+  border-color: var(--bone);
+}
+
+.card-fallback--gras {
+  border-color: var(--gaslamp);
+}
+
+.card-fallback--herz {
+  border-color: var(--blood);
+}
+
+.card-fallback--schellen {
+  border-color: var(--brass);
+}
+
+.card-back {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--ash),
+    var(--ash) 4px,
+    var(--ink) 4px,
+    var(--ink) 8px
+  );
+  border: 2px solid var(--brass);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
