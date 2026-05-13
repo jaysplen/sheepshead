@@ -39,6 +39,7 @@ export function ChallengeModal({
           <button
             type="button"
             className="btn btn-primary"
+            data-testid="challenge-accept"
             onClick={() => onRespond(challenge.id, true)}
           >
             Accept

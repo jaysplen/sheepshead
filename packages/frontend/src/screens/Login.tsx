@@ -46,6 +46,7 @@ export default function Login() {
         </label>
         <input
           id="nick"
+          data-testid="login-nickname"
           className="input"
           autoComplete="username"
           value={nick}
@@ -59,7 +60,12 @@ export default function Login() {
           </p>
         )}
         <div style={{ marginTop: "0.75rem", display: "flex", gap: "0.5rem", alignItems: "center" }}>
-          <button className="btn btn-primary" type="submit" disabled={busy || connectionStatus !== "connected"}>
+          <button
+            className="btn btn-primary"
+            type="submit"
+            data-testid="login-submit"
+            disabled={busy || connectionStatus !== "connected"}
+          >
             Enter Tavern
           </button>
           <span style={{ fontSize: "0.85rem", color: "var(--ash)" }}>

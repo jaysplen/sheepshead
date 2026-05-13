@@ -16,6 +16,7 @@ export function TrumpPicker({ onPick, disabled = false }: TrumpPickerProps) {
           <button
             key={suit}
             type="button"
+            data-testid={`trump-suit-${suit}`}
             className="btn"
             aria-pressed={false}
             onClick={() => onPick(suit)}

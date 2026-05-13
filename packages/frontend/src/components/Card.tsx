@@ -32,6 +32,7 @@ export function Card({
   return (
     <button
       type="button"
+      data-testid={`card-${card.id}`}
       className={`pixelated card-btn ${selected ? "card-btn--selected" : ""} ${legal ? "" : "card-btn--illegal"}`}
       style={{
         width: W * scale,

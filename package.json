@@ -7,10 +7,14 @@
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "e2e": "playwright test",
+    "seed": "tsx scripts/seed-ai-bench.ts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.52.0",
     "@types/node": "^22.15.31",
+    "tsx": "^4.19.4",
     "typescript": "^5.8.3"
   }
 }

@@ -28,4 +28,13 @@ Vagrant alternative (full Ubuntu 24.04 VM): `vagrant up` then open `http://local
 
 ## Status
 
-Phase 1 (blueprint) complete. Phase 2 (implementation) is delegated to per-module agents as described in [`delegation.md`](delegation.md).
+**v0.1 playable (local):** Docker Compose brings up nginx + API; you can join the tavern, challenge another player or play The Shade, and finish a match in the browser. GitHub Actions runs lint, typecheck, unit tests, and Playwright against the Compose stack.
+
+## E2E and bench
+
+```bash
+make e2e          # Docker up, Playwright (fast Shade delays), Docker down
+pnpm run seed     # JSON summary of AI-vs-AI matches (MATCHES env, default 1000)
+```
+
+If port `3001` is in use on the host, set `HOST_API_PORT` / `HOST_WEB_PORT` (see `docker-compose.yml`) before `make up` or `make e2e`.

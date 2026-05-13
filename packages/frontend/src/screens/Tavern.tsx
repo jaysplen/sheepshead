@@ -47,7 +47,7 @@ export default function Tavern() {
         </button>
       </header>
       <p>Signed in as {selfNickname}</p>
-      <section className="panel" style={{ marginTop: "1rem" }}>
+      <section className="panel" style={{ marginTop: "1rem" }} data-testid="tavern-patrons">
         <h2>Patrons</h2>
         <ul style={{ listStyle: "none", padding: 0 }}>
           {(lobby?.users ?? []).map((u) => (
@@ -65,7 +65,12 @@ export default function Tavern() {
                 {u.nickname} <small style={{ color: "var(--brass)" }}>({u.status})</small>
               </span>
               {u.socketId !== selfId && u.nickname !== "The Shade" && (
-                <button type="button" className="btn" onClick={() => challengeUser(u.socketId)}>
+                <button
+                  type="button"
+                  className="btn"
+                  data-testid={`tavern-challenge-${u.nickname}`}
+                  onClick={() => challengeUser(u.socketId)}
+                >
                   Challenge
                 </button>
               )}
@@ -73,7 +78,12 @@ export default function Tavern() {
           ))}
         </ul>
         <div style={{ marginTop: "1rem" }}>
-          <button type="button" className="btn btn-primary" onClick={() => playTheShade()}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            data-testid="tavern-play-shade"
+            onClick={() => playTheShade()}
+          >
             Play The Shade
           </button>
         </div>

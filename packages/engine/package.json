@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "bench": "tsx scripts/ai-bench.ts"
+    "bench": "tsx scripts/ai-bench.ts",
+    "seed-summary": "tsx scripts/seed-summary.ts"
   },
   "dependencies": {
     "@sheepshead/shared": "workspace:*"

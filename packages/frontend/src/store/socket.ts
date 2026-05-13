@@ -6,6 +6,7 @@ import type {
   GameState,
   LobbyJoinAck,
   LobbyState,
+  MatchEndPayload,
   MatchHandResolvedPayload,
   MatchStartPayload,
   Player,
@@ -167,12 +168,15 @@ function ingest(
       });
       return;
     }
-    case EVENTS.MATCH_END:
-      set({
+    case EVENTS.MATCH_END: {
+      const p = payload as MatchEndPayload;
+      set((s) => ({
         legalCardIds: [],
-        lastHandSummary: "Match over."
-      });
+        lastHandSummary: "Match over.",
+        game: s.game ? { ...s.game, phase: "ended", winnerId: p.winnerId } : null
+      }));
       return;
+    }
     case EVENTS.MATCH_ERROR:
       set((s) => ({
         notices: [

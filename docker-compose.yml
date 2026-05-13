@@ -8,6 +8,8 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3001
+      - SHADE_MIN_DELAY_MS=${SHADE_MIN_DELAY_MS:-600}
+      - SHADE_MAX_DELAY_MS=${SHADE_MAX_DELAY_MS:-1200}
     ports:
       - "${HOST_API_PORT:-3001}:3001"
     healthcheck:

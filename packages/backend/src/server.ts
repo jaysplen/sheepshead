@@ -6,7 +6,7 @@ import { EVENTS } from "./shared.js";
 import { bindHandlers } from "./sockets/handlers.js";
 import { LobbyManager } from "./lobby/LobbyManager.js";
 import { GameManager } from "./match/GameManager.js";
-import { createShadeScheduler } from "./match/Shade.js";
+import { createShadeScheduler, type ShadeSchedulerOptions } from "./match/Shade.js";
 import { createResumeTokenSigner } from "./auth/resumeToken.js";
 import {
   createNullRepository,
@@ -29,6 +29,8 @@ export interface CreateAppOptions {
   repository?: MatchRepository;
   /** Override disconnect grace for tests. */
   disconnectGraceMs?: number;
+  /** Shade AI inter-move delay; defaults from SHADE_* env in main(). */
+  shade?: ShadeSchedulerOptions;
 }
 
 export function createApp(opts: CreateAppOptions): AppHandles {
@@ -50,7 +52,7 @@ export function createApp(opts: CreateAppOptions): AppHandles {
 
   const repo: MatchRepository = opts.repository ?? createNullRepository();
   const signer = createResumeTokenSigner(opts.sessionSecret);
-  const shade = createShadeScheduler();
+  const shade = createShadeScheduler(opts.shade ?? {});
 
   const lobby = new LobbyManager({
     onBroadcast: (state) => {
@@ -115,9 +117,15 @@ async function main(): Promise<void> {
     console.warn("sqlite unavailable, using null repository", err);
     repository = createNullRepository();
   }
+  const minDelay = Number(process.env.SHADE_MIN_DELAY_MS ?? "600");
+  const maxDelay = Number(process.env.SHADE_MAX_DELAY_MS ?? "1200");
   const { http, close } = createApp({
     sessionSecret: sessionSecret ?? "dev-insecure-secret",
     repository,
+    shade: {
+      minDelayMs: Number.isFinite(minDelay) ? minDelay : 600,
+      maxDelayMs: Number.isFinite(maxDelay) ? maxDelay : 1200,
+    },
   });
 
   http.listen(port, () => {

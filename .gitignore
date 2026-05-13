@@ -1,5 +1,8 @@
 .pnpm-store/
 
+playwright-report/
+test-results/
+
 node_modules/
 dist/
 build/

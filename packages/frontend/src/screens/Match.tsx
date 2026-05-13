@@ -78,7 +78,7 @@ export default function Match() {
   }
 
   return (
-    <main className="screen-shell">
+    <main className="screen-shell" data-testid="match-screen">
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <h1>Match</h1>
         <button type="button" className="btn" onClick={() => navigate("/tavern")}>
