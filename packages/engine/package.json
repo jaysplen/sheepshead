@@ -2,12 +2,21 @@
   "name": "@sheepshead/engine",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "echo \"engine lint stub\"",
-    "test": "echo \"engine test stub\""
+    "test": "vitest run",
+    "bench": "tsx scripts/ai-bench.ts"
+  },
+  "dependencies": {
+    "@sheepshead/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.4",
+    "vitest": "^3.1.4"
   }
 }
